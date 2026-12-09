@@ -1,5 +1,5 @@
 import { div } from "gpui-kit";
-import { openOverlay, setShared, shared, hc, spaces, panes, appHome, readTextFile, nextCommand, checking, window as appWindow } from "herdr";
+import { openOverlay, setShared, shared, hc, spaces, panes, appHome, readTextFile, nextCommand, checking, settings, window as appWindow } from "herdr";
 import { newField, simulate, marcel, setMarcel, fieldOverlay, setFieldOverlay, shownIn, layoutSig, activeTab, allTabs } from "./sim.js";
 import { checkForUpdate, installUpdate } from "./update.js";
 
@@ -67,7 +67,7 @@ export class Host {
     } catch {
       size = "";
     }
-    const sig = `${size}|${layoutSig()}`;
+    const sig = `${size}|${layoutSig()}|${settings().zoom ?? 1}`;
     const now = Date.now();
     if (sig !== this.rawSig) {
       this.rawSig = sig;

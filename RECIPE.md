@@ -20,7 +20,7 @@ Marcel is a little sheep that lives in your chat panes.
 - **Arriving:** if he arrives in the tab you are viewing, he walks in from a random pane edge to the nearest tuft.
 - **Naps:** once per clock hour, for 5 to 10 minutes, at a minute derived from the hour. He lies down and does not eat, walk or leave. Clicks do nothing, and the tooltip says "Marcel is asleep".
 - **Background:** while you view another tab, his eating, walking and naps are replayed every 3 s at the same pace. When you open his tab, he is wherever the replay put him.
-- **Resize:** the field reopens when the window, sidebar or side panel changes size. Tufts are stored as fractions of the pane width, so the same grass fits the new pane.
+- **Resize:** the field reopens when the window, sidebar or side panel changes size, or when the zoom changes. Tufts are stored as fractions of the pane width, so the same grass fits the new pane.
 - **Updates:** every 6 hours (and 20 s after start) the host compares `files.json` with the copy on GitHub. A newer version posts a notification. Clicking it downloads every file listed and writes it into `mods/marcel/`, and Herdr hot-reloads the mod.
 
 ## Built from
