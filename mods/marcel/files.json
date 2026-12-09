@@ -1,6 +1,6 @@
 {
-  "version": "1.0.2",
-  "notes": "No more flashing when the grass window is replaced.",
+  "version": "1.0.3",
+  "notes": "Correct placement at any zoom and on any layout, plus palette commands to move the ground. Thanks, Devin.",
   "files": [
     "field.js",
     "geometry.js",
