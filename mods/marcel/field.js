@@ -39,7 +39,7 @@ export class Field {
   init(cx) {
     this.width = this.p.width ?? 400;
     this.withMarcel = Boolean(this.p.withMarcel);
-    this.height = this.withMarcel ? MARCEL_FIELD_H : FIELD_H;
+    this.height = this.p.height ?? (this.withMarcel ? MARCEL_FIELD_H : FIELD_H);
     this.field = { tufts: [], w: this.width };
     if (checking()) {
       this.withMarcel = false;

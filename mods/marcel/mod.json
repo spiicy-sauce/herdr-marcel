@@ -3,6 +3,9 @@
   "palette": [
     { "title": "Marcel: let him in", "command": "mod.open", "args": { "name": "marcel" }, "words": "sheep" },
     { "title": "Marcel: check for updates", "command": "marcel.check", "words": "sheep update" },
-    { "title": "Marcel: update now", "command": "marcel.update", "words": "sheep update" }
+    { "title": "Marcel: update now", "command": "marcel.update", "words": "sheep update" },
+    { "title": "Marcel: raise the ground", "command": "marcel.raise", "words": "sheep grass up offset" },
+    { "title": "Marcel: lower the ground", "command": "marcel.lower", "words": "sheep grass down offset" },
+    { "title": "Marcel: reset the ground", "command": "marcel.reset", "words": "sheep grass offset" }
   ]
 }

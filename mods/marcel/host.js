@@ -1,6 +1,6 @@
 import { div } from "gpui-kit";
-import { openOverlay, setShared, shared, hc, spaces, panes, appHome, readTextFile, nextCommand, checking, settings, window as appWindow } from "herdr";
-import { newField, simulate, marcel, setMarcel, fieldOverlay, setFieldOverlay, shownIn, layoutSig, activeTab, allTabs } from "./sim.js";
+import { openOverlay, setShared, shared, hc, spaces, panes, appHome, readTextFile, nextCommand, checking, settings, notify, window as appWindow } from "herdr";
+import { newField, simulate, marcel, setMarcel, fieldOverlay, setFieldOverlay, shownIn, layoutSig, activeTab, allTabs, groundLift, setGroundLift, GROUND_STEP } from "./sim.js";
 import { checkForUpdate, installUpdate } from "./update.js";
 
 const SESSION = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
@@ -33,6 +33,12 @@ async function bornAt(terminals) {
   return known.length ? Math.min(...known) : Date.now();
 }
 
+function moveGround(step) {
+  const lift = setGroundLift(step == null ? 0 : groundLift() + step);
+  const body = lift > 0 ? `${lift} px above the pane's bottom edge.` : lift < 0 ? `${-lift} px below the pane's bottom edge.` : "On the pane's bottom edge.";
+  notify({ title: "Marcel's ground", body, level: "info" });
+}
+
 export class Host {
   constructor(p) {
     this.p = p;
@@ -54,6 +60,9 @@ export class Host {
         const command = await nextCommand();
         if (command === "update") await installUpdate();
         if (command === "check") await checkForUpdate(false);
+        if (command === "raise") moveGround(GROUND_STEP);
+        if (command === "lower") moveGround(-GROUND_STEP);
+        if (command === "reset") moveGround(null);
       }
     });
   }

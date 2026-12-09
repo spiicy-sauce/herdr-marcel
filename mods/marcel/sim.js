@@ -65,9 +65,60 @@ export function paneEdges() {
   };
 }
 
+function pathTo(node, id, path = []) {
+  if (!node) return null;
+  const here = [...path, node];
+  if (node.id === id) return here;
+  for (const child of node.children ?? []) {
+    const found = pathTo(child, id, here);
+    if (found) return found;
+  }
+  return null;
+}
+
+function bottomPadding(node) {
+  const p = node.padding;
+  if (typeof p === "number") return p;
+  if (Array.isArray(p)) return Number(p.length >= 3 ? p[2] : p[0]) || 0;
+  return 0;
+}
+
+/** Layout px between the bottom of the chat pane and the bottom of the window: the
+ *  visible fixed-size blocks after it in each column that holds it, plus the bottom padding
+ *  of each node that holds it. Null without a `main` node. */
+export function belowPane() {
+  const path = pathTo(layout(), "main");
+  if (!path) return null;
+  let below = 0;
+  for (let i = 0; i < path.length - 1; i++) {
+    const node = path[i];
+    below += bottomPadding(node);
+    if (node.type !== "column") continue;
+    const kids = node.children ?? [];
+    for (const kid of kids.slice(kids.indexOf(path[i + 1]) + 1)) {
+      if (!kid.hidden) below += kid.size?.px ?? 0;
+    }
+  }
+  return below;
+}
+
+export const GROUND_STEP = 4;
+const GROUND_LIFT_MAX = 400;
+
+/** Layout px the person raised (positive) or lowered (negative) the ground with the palette. */
+export function groundLift() {
+  return Number(shared("marcel.ground")) || 0;
+}
+
+export function setGroundLift(px) {
+  const lift = Math.max(-GROUND_LIFT_MAX, Math.min(GROUND_LIFT_MAX, Math.round(px)));
+  setShared("marcel.ground", lift || null);
+  return lift;
+}
+
 export function layoutSig() {
   const e = paneEdges();
-  return `${Math.round(e.sidebar)},${Math.round(e.panel)}`;
+  return `${Math.round(e.sidebar)},${Math.round(e.panel)},${belowPane() ?? ""},${groundLift()}`;
 }
 
 export function allTabs() {
